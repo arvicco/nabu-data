@@ -1,6 +1,6 @@
 # Reconstruction→reflex edges of the held etymological dictionaries, joined to the gold corpus
 
-`mul/reflex-chains` — gold-derived tier, anchoring: none. Produced by `nabu data build mul/reflex-chains` (Nabu 1.6.0); the producer-side contract is docs/nabu-data.md in the Nabu repository.
+`mul/reflex-chains` — gold-derived tier, anchoring: none. Produced by `nabu data build mul/reflex-chains` (Nabu 1.9.0); the producer-side contract is docs/nabu-data.md in the Nabu repository.
 
 License: CC-BY-SA-4.0 (https://creativecommons.org/licenses/by-sa/4.0/). This dataset is CC BY-SA 4.0 (inherited share-alike from its inputs); the repository's default license does not apply to it.
 
@@ -18,9 +18,9 @@ re-derive after dictionary-shelf syncs (wiktionary-recon, starling, iecor, wold,
 
 Own authorship — no canonical corpus inputs.
 
-Recipe: reflex-chains v1: project dictionary_reflexes of live entries at (dictionary, entry, seq) grain, license classes open+attribution only, ordered (dictionary, entry id, seq); Attested = sum of lemma_rollup grade gold occurrences from open+attribution sources whose folded lemma equals the reflex word_folded, else roman_folded, under the same catalog language code (stored-key equality only); published-slice sha256=898086b03d8cafffbbd3956f1ecfebcb130a6a3c9b6236d30577136795ec8039
+Recipe: reflex-chains v1: project dictionary_reflexes of live entries at (dictionary, entry, seq) grain, license classes open+attribution only, ordered (dictionary, entry id, seq); Attested = sum of lemma_rollup grade gold count-once occurrences from open+attribution sources whose folded lemma equals the reflex word_folded, else roman_folded, under the same catalog language code (stored-key equality only); published-slice sha256=864c91a17703c2f38046b68da60ace9b5df5e5aadddcfa998cccd1c93b15ddd4
 
-Derivation fingerprint: `e1fba7a0337e82e32db90e7a0540066b10d22d54eac76f0dfb4114c4d5d67898`.
+Derivation fingerprint: `00bede9534855d149aeac119609ffcbac31859c1dc0892a2f66042ddc22adfc2`.
 
 ## The Attested join rule
 
@@ -49,3 +49,17 @@ loanword shelves. `Lang_Code` is the upstream language code verbatim;
 tree. `Borrowed` / `Uncertain` are the upstream edge markers: `true`,
 `false`, or empty (the row predates the flag-aware parse — unknown,
 never a claimed false).
+
+## Sentences held in more than one source are counted once
+
+Some hand-annotated sentences are held in more than one source (a
+collector corpus that took over older treebanks, a treebank
+republished inside a collection). Every source keeps its own copy
+in Nabu, but this table counts such a sentence ONCE: sentences of
+the same language whose normalized text (the language's search
+fold, punctuation dropped, at least five words) is identical across
+sources are linked, and only the copy of the highest-ranked source
+in Nabu's declared precedence (origin treebank over republication
+over collector) contributes. A copy whose primary is in a source
+this table screens out contributes nothing either. nabu.eval
+carries the attestations the rule took out, per language.

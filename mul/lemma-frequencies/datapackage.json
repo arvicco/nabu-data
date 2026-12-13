@@ -96,65 +96,81 @@
   ],
   "nabu": {
     "producer": "nabu data build mul/lemma-frequencies",
-    "nabu_version": "1.6.0",
+    "nabu_version": "1.9.0",
     "derivation": {
       "inputs": {},
-      "recipe": "lemma-frequencies v1: project lemma_rollup grade gold at (lemma, language, century, basis, source) grain, silver-estimate datings folded undated, license classes open+attribution only, ordered (language, lemma, century, basis, source); published-slice sha256=c99293b257ee77aadd542b34e234612c5a9dbe3312a118299faa042fcd538d21",
-      "fingerprint": "9bc33f1692fde4732f877ab281b254b1ebe0bdfac9ee619203dd101d43016ff6"
+      "recipe": "lemma-frequencies v2: project lemma_rollup grade gold at (lemma, language, century, basis, source) grain from the count-once columns (a sentence held in more than one source counts under its primary copy only; rows left empty unpublished), silver-estimate datings folded undated, license classes open+attribution only, ordered (language, lemma, century, basis, source); published-slice sha256=5adfe7f98e745c0fcf6b66173c40bf312caf7176ae49af8e6a205812ea4d5bd3",
+      "fingerprint": "675ec72f5b71303d16c36f450445b3d0b9ac48354981fc9c6bcdbe31f0de8289"
     },
     "anchoring": {
       "kind": "none"
     },
     "tier": "gold-derived",
     "counts": {
-      "rows": 513102
+      "rows": 863360
     },
     "eval": {
-      "gold_rollup_rows": 854880,
-      "silver_grade_rows_skipped": 785500,
+      "gold_rollup_rows": 1408188,
+      "silver_grade_rows_skipped": 1314309,
       "silver_dated_rows_folded": 0,
-      "published_rows": 513102,
+      "published_rows": 863360,
       "excluded_rows": {
-        "nc": 294671,
-        "research_private": 47107
+        "nc": 443485,
+        "research_private": 64276
       },
       "excluded_occurrences": {
-        "nc": 6284410,
-        "research_private": 1422007
+        "nc": 10551067,
+        "research_private": 1670799
       },
       "published_occurrences_by_language": {
         "akk": 807167,
         "ang": 21,
-        "arc": 4360,
+        "ara": 70175,
+        "arc": 14,
         "bul": 41915,
         "chu": 7332,
         "dan": 16886,
-        "egy": 860921,
+        "de": 453670,
+        "egy": 852514,
         "elx": 403,
-        "gmh": 2035208,
+        "fao": 5532,
+        "gmh": 2291728,
         "gml": 1229680,
-        "grc": 6,
-        "hbo": 276526,
+        "grc": 898904,
+        "hbo": 1448,
         "hit": 16,
         "hlu": 7,
-        "isl": 446294,
-        "lat": 10466,
+        "isl": 2645379,
+        "lat": 233631,
         "non": 103012,
-        "nor": 378961,
+        "nor": 380998,
         "ojp": 123002,
-        "onw": 2037,
         "osx": 46601,
         "peo": 6165,
         "pl": 516822,
         "qur": 18,
-        "san": 5462977,
-        "sga": 127624,
+        "san": 5472979,
+        "sga": 131971,
         "sl": 213786,
-        "sux": 2833423,
+        "sux": 2809978,
         "swe": 207765,
         "uga": 223,
         "xhu": 412,
         "xur": 15961
+      },
+      "same_sentence_occurrences_not_counted": {
+        "arc": 4346,
+        "egy": 8407,
+        "gmh": 1925,
+        "got": 56174,
+        "grc": 650767,
+        "hbo": 351916,
+        "isl": 36096,
+        "lat": 56664,
+        "orv": 617,
+        "san": 144240,
+        "sga": 5467,
+        "sux": 23445
       }
     }
   }
