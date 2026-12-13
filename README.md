@@ -71,7 +71,7 @@ registry, not the table._
 | `mul/places-lpf` | Referenced places as Linked Places Format v1.3 + LP-TSV (the gazetteer-exchange shape) — 14,624 rows | CC BY-SA 4.0 | 2026-08-11 |
 | `mul/document-dates` | Normalized document datings across the multilingual catalog, verbatim raw in-band — 830,658 rows | CC BY-SA 4.0 | 2026-07-29 |
 | `mul/char-postings` | Han character × corpus doc-frequency census (the graded-reading substrate) — 177,976 rows | CC BY-SA 4.0 | 2026-07-29 |
-| `mul/lemma-frequencies` | Gold lemma frequencies per language at century grain (the diachronic frequency tables) — 513,102 rows | CC BY-SA 4.0 | 2026-10-16 |
+| `mul/lemma-frequencies` | Gold lemma frequencies per language at century grain (the diachronic frequency tables) — 863,360 rows | CC BY-SA 4.0 | 2026-10-16 |
 | `mul/language-curve` | Documents and passages per language × century × corpus (the attestation census) — 1,067 rows | CC BY-SA 4.0 | 2026-07-29 |
 | `mul/language-dossiers` | Curated language dossiers — the human-written name/family/context per language — 2,442 rows | CC BY-SA 4.0 | 2026-07-29 |
 | `mul/script-dossiers` | Curated script dossiers — the human-written context per writing system — 81 rows | CC BY 4.0 | 2026-07-29 |
@@ -81,7 +81,7 @@ registry, not the table._
 | `sga/form-lemma` | Old Irish form→lemma table from two gold editions of the St Gall Priscian glosses — 15,910 rows | CC BY 4.0 | 2026-10-16 |
 | `hbo/form-lemma` | Biblical Hebrew form→lemma table derived from the Open Scriptures Hebrew Bible — 120,458 rows | CC BY 4.0 | 2026-07-29 |
 | `mul/dictionary-crossrefs` | The cross-dictionary reference graph — every machine-marked entry→entry pointer — 158,578 rows | CC BY-SA 4.0 | 2026-10-17 |
-| `mul/reflex-chains` | Reconstruction→reflex edges of the held etymological dictionaries, joined to the gold corpus — 1,226,690 rows | CC BY-SA 4.0 | 2026-10-17 |
+| `mul/reflex-chains` | Reconstruction→reflex edges of the held etymological dictionaries, joined to the gold corpus — 2,490,739 rows | CC BY-SA 4.0 | 2026-10-17 |
 | `non/form-lemma` | Old Norse form→lemma table from Menota's lemmatized manuscript transcriptions — 335,119 rows | CC BY-SA 4.0 | 2026-10-17 |
 | `grc/form-lemma` | Ancient Greek form→lemma table from the GLAUx treebanks, with the hand-annotated share counted — 792,433 rows | CC BY-SA 4.0 | 2026-10-17 |
 <!-- datasets:generated:end -->
