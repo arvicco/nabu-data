@@ -18,8 +18,8 @@
   "sources": [
     {
       "title": "Unikemet — Unicode Egyptian Hieroglyph data (sign spine instrument)",
-      "path": "https://www.unicode.org/Public/17.0.0/ucd/Unikemet.txt",
-      "version": "71ed7b909ee1d5aa198e5e423ff9c29e5e92ceabe21fdaa9fcbbebc6f7a7c185",
+      "path": "https://www.unicode.org/Public/18.0.0/ucd/Unikemet.txt",
+      "version": "0c5b71219f6daf962d363486833c5251f81072fc60884179fbf2fca2607001f4",
       "licenses": [
         {
           "name": "UNICODE LICENSE V3 (unicode.org/license.txt, verbatim: \"Permission is hereby granted, free of charge, to any person obtaining a copy of data files and any associated documentation…\") — MIT-style, the Unihan class"
@@ -127,16 +127,16 @@
   ],
   "nabu": {
     "producer": "nabu data build egy/unikemet-signs",
-    "nabu_version": "1.6.0",
+    "nabu_version": "1.9.0",
     "derivation": {
       "inputs": {
         "unikemet": {
-          "canonical_sha": "71ed7b909ee1d5aa198e5e423ff9c29e5e92ceabe21fdaa9fcbbebc6f7a7c185",
+          "canonical_sha": "0c5b71219f6daf962d363486833c5251f81072fc60884179fbf2fca2607001f4",
           "cone": "unikemet"
         }
       },
       "recipe": "unikemet-signs v1: flatten Unikemet.txt to one row per codepoint, tag values verbatim (multi-occurrence tags ;-joined), file order",
-      "fingerprint": "dae4d9e5083abf2c506c08bcfe1ef86b279c954d2a6e38b9fe713c6f3fb6774c"
+      "fingerprint": "c1c941316f4352c3abc6c6461e3afdb864c3feedf16000394e08725de44337c5"
     },
     "anchoring": {
       "kind": "none"

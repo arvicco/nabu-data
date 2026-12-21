@@ -1,6 +1,6 @@
 # The Egyptian sign spine — Unikemet codepoints with Gardiner codes and tool concordances
 
-`egy/unikemet-signs` — gold-derived tier, anchoring: none. Produced by `nabu data build egy/unikemet-signs` (Nabu 1.6.0); the producer-side contract is docs/nabu-data.md in the Nabu repository.
+`egy/unikemet-signs` — gold-derived tier, anchoring: none. Produced by `nabu data build egy/unikemet-signs` (Nabu 1.9.0); the producer-side contract is docs/nabu-data.md in the Nabu repository.
 
 License: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
 
@@ -18,8 +18,8 @@ re-derive after `nabu sync unikemet` (upstream moves at annual Unicode releases)
 
 Canonical inputs at derivation:
 
-- `unikemet` @ `71ed7b909ee1d5aa198e5e423ff9c29e5e92ceabe21fdaa9fcbbebc6f7a7c185`
+- `unikemet` @ `0c5b71219f6daf962d363486833c5251f81072fc60884179fbf2fca2607001f4`
 
 Recipe: unikemet-signs v1: flatten Unikemet.txt to one row per codepoint, tag values verbatim (multi-occurrence tags ;-joined), file order
 
-Derivation fingerprint: `dae4d9e5083abf2c506c08bcfe1ef86b279c954d2a6e38b9fe713c6f3fb6774c`.
+Derivation fingerprint: `c1c941316f4352c3abc6c6461e3afdb864c3feedf16000394e08725de44337c5`.
