@@ -22,8 +22,8 @@ in-band (the manifest's `nabu.eval` block), not hidden.
 ## Layout
 
 ```
-<language-code>/          ISO 639-3-based (san, xct, grc, …);
-                          datasets spanning the whole multilingual
+<language-code>/          Nabu's language code (san, xct, grc, roa-opt,
+                          …); datasets spanning the whole multilingual
                           catalog file under mul/ (ISO 639-3's
                           special code "Multiple languages")
   <feature>/
@@ -32,15 +32,26 @@ in-band (the manifest's `nabu.eval` block), not hidden.
                           Nabu provenance block, eval where relevant)
     README.md             what / why / how to load / how to cite
     *.csv                 the data (CLDF-compatible nomenclature)
+    languages.csv         the language table: one row per language
+                          code the dataset uses (name, Glottocode,
+                          ISO 639-3 where known)
     sources.bib           upstream attribution, BibTeX
     LICENSE               only where the dataset's license differs
                           from the repository default (CC BY-SA
                           datasets carry their own license text)
 ```
 
-Sentence-shaped datasets additionally ship CoNLL-U projections. Honesty
+The segmentation dataset additionally ships a CoNLL-U projection. Honesty
 labels ride in-band: every dataset states its tier (gold / gold-derived
 vs silver/automatic) in the manifest and, where relevant, per row.
+
+Language codes inside the tables (`Language_ID`) are the codes of the
+lect registry [nabu-lects](https://github.com/arvicco/nabu-lects): the
+ISO 639-1 two-letter code where the registry uses one (`en`, `de`),
+otherwise ISO 639-3 (`lat`, `grc`, `san`) or a Wiktionary code for a
+stage ISO does not name (`roa-opt`). Each dataset's `languages.csv`
+resolves every code it uses. Changes between releases are listed in
+[CHANGELOG.md](CHANGELOG.md).
 
 ## Datasets
 
@@ -56,30 +67,30 @@ registry, not the table._
 | `xct/verb-lemma` | Tibetan verb stem → paradigm-lemma map (from the Tibetan Verb Database) — 3,889 rows | CC BY 4.0 | 2026-07-29 |
 | `xct/segmentation` | Segmented Classical Tibetan, curated slice (eval'd against SOAS gold) — 319,162 rows | CC BY 4.0 | 2026-07-29 |
 | `zho/hani-fold` | Han traditional↔simplified↔z-variant fold table (from Unihan) — 6,527 rows | CC BY 4.0 | 2026-07-30 |
-| `jpn/aozora-gaiji` | Aozora Bunko gaiji composition census with derived IDS lane — 826 rows | CC BY 4.0 | 2026-07-29 |
-| `lat/sabellic-loans` | Sabellic → Latin loanword table (en.wiktionary curation) — 85 rows | CC BY-SA 4.0 | 2026-07-29 |
+| `jpn/aozora-gaiji` | Aozora Bunko gaiji composition census with derived IDS lane — 826 rows | CC BY 4.0 | 2026-07-30 |
+| `lat/sabellic-loans` | Sabellic → Latin loanword table (en.wiktionary curation) — 85 rows | CC BY-SA 4.0 | 2026-07-30 |
 | `grc/meter` | Greek metrical scansions (Hypotactic) anchored to Perseus CTS passages — 33,242 rows | CC BY 4.0 | 2026-07-30 |
 | `jpn/kyujitai-fold` | Japanese kyūjitai↔shinjitai reform-pair census (Unihan jinmeiyō + KANJIDIC2 jōyō lanes) — 743 rows | CC BY-SA 4.0 | 2026-07-30 |
-| `lzh/kanripo-gaiji` | Kanripo gaiji display ladder — faithful/IDS/substitute resolutions for &KR…; references — 989 rows | CC BY-SA 4.0 | 2026-07-29 |
+| `lzh/kanripo-gaiji` | Kanripo gaiji display ladder — faithful/IDS/substitute resolutions for &KR…; references — 989 rows | CC BY-SA 4.0 | 2026-07-30 |
 | `sux/value-signs` | Cuneiform value→sign table from the Oracc Sign List (readings, codepoints, concordances) — 23,095 rows | CC BY 4.0 | 2026-07-30 |
 | `xct/actib-anchors` | ACTib ↔ Derge Kangyur anchor table (stable anchors for the segmented eKangyur) — 461,145 rows | CC BY 4.0 | 2026-07-31 |
 | `roa-opt/cantigas` | Cantigas Medievais Galego-Portuguesas — the Littera edition as structured tables (verse lines, cantigas, authors, cancioneiro concordance) — 39,335 rows | CC BY 4.0 | 2026-08-02 |
-| `mul/lect-assignments` | Per-document historical-stage (lect) assignments across the multilingual catalog — 570,873 rows | CC BY-SA 4.0 | 2026-07-29 |
-| `mul/kind-classifications` | Per-document kind classifications (the fourth axis) across the multilingual catalog — 735,589 rows | CC BY-SA 4.0 | 2026-07-29 |
+| `mul/lect-assignments` | Per-document historical-stage (lect) assignments across the multilingual catalog — 570,873 rows | CC BY-SA 4.0 | 2026-08-11 |
+| `mul/kind-classifications` | Per-document kind classifications (the fourth axis) across the multilingual catalog — 735,589 rows | CC BY-SA 4.0 | 2026-09-19 |
 | `mul/cuneiform-senses` | Cuneiform sense glosses from Wiktionary (Sumerian, Akkadian, Hittite) — 4,328 rows | CC BY-SA 4.0 | 2026-09-19 |
 | `mul/place-refs` | Per-document place references across the multilingual catalog, gazetteer-ready — 970,192 rows | CC BY-SA 4.0 | 2026-08-11 |
 | `mul/places-lpf` | Referenced places as Linked Places Format v1.3 + LP-TSV (the gazetteer-exchange shape) — 14,624 rows | CC BY-SA 4.0 | 2026-08-11 |
-| `mul/document-dates` | Normalized document datings across the multilingual catalog, verbatim raw in-band — 830,658 rows | CC BY-SA 4.0 | 2026-07-29 |
-| `mul/char-postings` | Han character × corpus doc-frequency census (the graded-reading substrate) — 177,976 rows | CC BY-SA 4.0 | 2026-07-29 |
+| `mul/document-dates` | Normalized document datings across the multilingual catalog, verbatim raw in-band — 830,658 rows | CC BY-SA 4.0 | 2026-08-11 |
+| `mul/char-postings` | Han character × corpus doc-frequency census (the graded-reading substrate) — 177,976 rows | CC BY-SA 4.0 | 2026-08-11 |
 | `mul/lemma-frequencies` | Gold lemma frequencies per language at century grain (the diachronic frequency tables) — 863,360 rows | CC BY-SA 4.0 | 2026-10-16 |
-| `mul/language-curve` | Documents and passages per language × century × corpus (the attestation census) — 1,067 rows | CC BY-SA 4.0 | 2026-07-29 |
-| `mul/language-dossiers` | Curated language dossiers — the human-written name/family/context per language — 2,442 rows | CC BY-SA 4.0 | 2026-07-29 |
-| `mul/script-dossiers` | Curated script dossiers — the human-written context per writing system — 81 rows | CC BY 4.0 | 2026-07-29 |
+| `mul/language-curve` | Documents and passages per language × century × corpus (the attestation census) — 1,067 rows | CC BY-SA 4.0 | 2026-10-16 |
+| `mul/language-dossiers` | Curated language dossiers — the human-written name/family/context per language — 2,442 rows | CC BY-SA 4.0 | 2026-08-28 |
+| `mul/script-dossiers` | Curated script dossiers — the human-written context per writing system — 81 rows | CC BY 4.0 | 2026-08-28 |
 | `sux/sign-table` | Compiled cuneiform sign cards — OSL identity, concordances, attestation counts — 3,303 rows | CC BY 4.0 | 2026-08-11 |
-| `egy/unikemet-signs` | The Egyptian sign spine — Unikemet codepoints with Gardiner codes and tool concordances — 5,067 rows | CC BY 4.0 | 2026-07-29 |
-| `egy/hiero-frequency` | Egyptian hieroglyph frequencies — Gardiner codes censused from AES per subcorpus, with word-grain and damaged-attestation counts — 9,059 rows | CC BY-SA 4.0 | 2026-07-29 |
+| `egy/unikemet-signs` | The Egyptian sign spine — Unikemet codepoints with Gardiner codes and tool concordances — 5,067 rows | CC BY 4.0 | 2026-08-11 |
+| `egy/hiero-frequency` | Egyptian hieroglyph frequencies — Gardiner codes censused from AES per subcorpus, with word-grain and damaged-attestation counts — 9,059 rows | CC BY-SA 4.0 | 2026-09-19 |
 | `sga/form-lemma` | Old Irish form→lemma table from two gold editions of the St Gall Priscian glosses — 15,910 rows | CC BY 4.0 | 2026-10-16 |
-| `hbo/form-lemma` | Biblical Hebrew form→lemma table derived from the Open Scriptures Hebrew Bible — 120,458 rows | CC BY 4.0 | 2026-07-29 |
+| `hbo/form-lemma` | Biblical Hebrew form→lemma table derived from the Open Scriptures Hebrew Bible — 120,458 rows | CC BY 4.0 | 2026-10-16 |
 | `mul/dictionary-crossrefs` | The cross-dictionary reference graph — every machine-marked entry→entry pointer — 158,578 rows | CC BY-SA 4.0 | 2026-10-17 |
 | `mul/reflex-chains` | Reconstruction→reflex edges of the held etymological dictionaries, joined to the gold corpus — 2,490,739 rows | CC BY-SA 4.0 | 2026-10-17 |
 | `non/form-lemma` | Old Norse form→lemma table from Menota's lemmatized manuscript transcriptions — 335,119 rows | CC BY-SA 4.0 | 2026-10-17 |
@@ -88,10 +99,16 @@ registry, not the table._
 
 ## Licensing
 
-The repository's default license is [CC BY 4.0](LICENSE), and most
-datasets carry it. **Some datasets are CC BY-SA 4.0 instead** — they
-derive from share-alike upstreams (Wiktionary, KANJIDIC2/EDRDG,
-KR-Gaiji) and inherit that condition; each such dataset says so
+The repository's default license is [CC BY 4.0](LICENSE); 15 of the
+33 datasets carry it. **The other 18 are CC BY-SA 4.0** — they derive
+from share-alike upstreams and inherit that condition: Wiktionary
+(sabellic-loans, cuneiform-senses, reflex-chains, dictionary-crossrefs),
+Wikipedia (the language-dossiers context prose), KANJIDIC2/EDRDG (kyujitai-fold), KR-Gaiji and
+the Kanripo texts (kanripo-gaiji, char-postings), Menota
+(non/form-lemma), GLAUx (grc/form-lemma), the AES corpus
+(hiero-frequency), and the share-alike corpora inside the catalogue-wide
+tables (lect-assignments, kind-classifications, place-refs, places-lpf,
+document-dates, lemma-frequencies, language-curve); each such dataset says so
 explicitly in its `datapackage.json` and README **and carries its own
 `LICENSE` file** (the CC BY-SA 4.0 text) in its directory, and for
 those the repository default does not apply. **The per-dataset
@@ -118,7 +135,10 @@ v1.0.0, the first tagged release, cut in sync with Nabu v1.4.0:
 
 ## The two-way loop
 
-Nabu itself consumes this repository as a registered source: the
-published form→lemma table feeds Nabu's Sanskrit dictionary lookup
-through the same ingestion front door as any upstream corpus. The
-reproducibility loop is closed in public.
+Nabu itself consumes this repository as a registered source, through
+the same ingestion front door as any upstream corpus, and four of its
+read paths use the published files: the Sanskrit form→lemma table feeds
+the Sanskrit dictionary lookup, the Tibetan segmentation counts train
+Nabu's Tibetan word segmenter, the Tibetan verb table serves the verb
+lookup, and the language dossiers form the language card's curated
+layer. The reproducibility loop is closed in public.

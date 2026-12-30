@@ -8,7 +8,7 @@ License: CC-BY-SA-4.0 (https://creativecommons.org/licenses/by-sa/4.0/). This da
 
 When was each ancient document written? This dataset publishes Nabu's normalized answer across its whole multilingual catalog: for each dated document (cited by its stable URN), the year span the corpus's own dating resolves to — signed years, negative for BCE — together with the verbatim upstream dating string it was derived from, so every normalization can be checked against its source. Time-series and period-stratified corpus work gets one uniform dating table instead of a dozen per-corpus conventions.
 
-Publishes the dating layer behind Nabu's timeline — ~700K dated documents as normalized signed year spans (negative = BCE) with the VERBATIM upstream dating string riding every row, so each normalization is checkable against its source. License classes open+attribution only — the nc slices AND the rundata ODbL lane (a copyleft class of its own) are excluded row-by-row, censused in nabu.eval; CC BY-SA 4.0 — the share-alike carve-out (2026-08-11) carrying the share-alike lanes (edh, tla-hf, aes, ...).
+Publishes the dating layer behind Nabu's timeline — the dated documents as normalized signed year spans (negative = BCE) with the VERBATIM upstream dating string riding every row, so each normalization is checkable against its source. License classes open+attribution only — the nc slices AND the rundata ODbL lane (a copyleft class of its own) are excluded row-by-row, censused in nabu.eval; CC BY-SA 4.0 — the share-alike carve-out (2026-08-11) carrying the share-alike lanes (edh, tla-hf, aes, ...).
 
 ## Maintenance
 
